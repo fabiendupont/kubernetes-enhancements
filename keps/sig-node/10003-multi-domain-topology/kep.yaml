@@ -1,0 +1,43 @@
+title: "Multi-Domain Topology Support for DRA and Topology Manager"
+kep-number: 10003
+authors:
+  - "@fabiendupont"
+owning-sig: sig-node
+participating-sigs:
+  - sig-scheduling
+reviewers:
+  - TBD
+  - "@your-reviewers"
+approvers:
+  - TBD
+  - "@your-approvers"
+creation-date: 2024-09-10
+last-updated: 2024-09-10
+status: provisional
+stage: alpha
+latest-milestone: "v1.36"
+milestone:
+  alpha: "v1.36"
+  beta: "v1.37"
+  stable: "v1.39"
+see-also:
+  - "/keps/sig-node/10001-dra-topology-manager-integration"
+  - "/keps/sig-node/10002-enhanced-topology-hints"
+feature-gates:
+  - name: MultiDomainTopology
+    components:
+      - kubelet
+      - kube-scheduler
+  - name: MultiDomainTopologyDiscovery
+    components:
+      - kubelet
+  - name: MultiDomainTopologyScoring
+    components:
+      - kubelet
+      - kube-scheduler
+disable-supported: true
+metrics:
+  - topology_discovery_duration_seconds
+  - topology_scoring_duration_seconds
+  - multi_domain_hint_merge_duration_seconds
+

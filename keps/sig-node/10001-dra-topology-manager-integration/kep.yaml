@@ -1,0 +1,34 @@
+title: "DRA: Integrate with Topology Manager via HintProvider Interface"
+kep-number: 10001
+authors:
+  - "@fabiendupont"
+owning-sig: sig-node
+participating-sigs:
+  - sig-scheduling
+reviewers:
+  - TBD
+  - "@your-reviewers"
+approvers:
+  - TBD
+  - "@your-approvers"
+creation-date: 2025-09-09
+last-updated: 2025-09-09
+status: provisional
+stage: alpha
+latest-milestone: "v1.35"
+milestone:
+  alpha: "v1.35"
+  beta: "v1.36"
+  stable: "v1.37"
+see-also:
+  - "/keps/sig-scheduling/5004-dra-extended-resource"
+  - "/keps/sig-node/3545-improved-multi-numa-alignment"
+feature-gates:
+  - name: DRATopologyManager
+    components:
+      - kubelet
+    stage: alpha
+disable-supported: true
+metrics:
+  - kubelet_topology_manager_admission_requests_total
+  - kubelet_dra_topology_hint_generation_duration_seconds

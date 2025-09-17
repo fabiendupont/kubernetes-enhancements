@@ -1,0 +1,36 @@
+title: "Enhanced Topology Hints for All HintProviders"
+kep-number: 10002
+authors:
+  - "@fabiendupont"
+owning-sig: sig-node
+participating-sigs:
+  - sig-scheduling
+reviewers:
+  - TBD
+  - "@your-reviewers"
+approvers:
+  - TBD
+  - "@your-approvers"
+creation-date: 2025-01-08
+last-updated: 2025-01-08
+status: provisional
+stage: alpha
+latest-milestone: "v1.36"
+milestone:
+  alpha: "v1.36"
+  beta: "v1.37"
+  stable: "v1.38"
+see-also:
+  - "/keps/sig-node/10001-dra-topology-manager-integration"
+  - "/keps/sig-node/3545-improved-multi-numa-alignment"
+feature-gates:
+  - name: EnhancedTopologyHints
+    components:
+      - kubelet
+      - kube-apiserver
+    stage: alpha
+disable-supported: true
+metrics:
+  - enhanced_topology_hints_generated_total
+  - topology_scoring_duration_seconds
+  - enhanced_hint_adoption_rate

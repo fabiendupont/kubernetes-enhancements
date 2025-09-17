@@ -1,0 +1,42 @@
+title: "Scheduler Integration for Topology-Aware Pod Placement"
+kep-number: 10004
+authors:
+  - "@fabiendupont"
+owning-sig: sig-scheduling
+participating-sigs:
+  - sig-node
+reviewers:
+  - TBD
+  - "@your-reviewers"
+approvers:
+  - TBD
+  - "@your-approvers"
+creation-date: 2024-09-10
+last-updated: 2024-09-10
+status: provisional
+stage: alpha
+latest-milestone: "v1.37"
+milestone:
+  alpha: "v1.37"
+  beta: "v1.38"
+  stable: "v1.40"
+see-also:
+  - "/keps/sig-node/10001-dra-topology-manager-integration"
+  - "/keps/sig-node/10002-enhanced-topology-hints"
+  - "/keps/sig-node/10003-multi-domain-topology"
+feature-gates:
+  - name: TopologyAwareScheduling
+    components:
+      - kube-scheduler
+  - name: MultiPodTopology
+    components:
+      - kube-scheduler
+  - name: TopologyAwareScoring
+    components:
+      - kube-scheduler
+disable-supported: true
+metrics:
+  - topology_scheduling_duration_seconds
+  - topology_score_calculation_duration_seconds
+  - multi_pod_topology_placement_duration_seconds
+

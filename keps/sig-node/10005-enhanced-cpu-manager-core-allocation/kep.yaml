@@ -1,0 +1,49 @@
+title: Enhanced CPU Manager with Individual Core Allocation
+kep-number: 10005
+authors:
+  - "@your-github-username"
+owning-sig: sig-node
+participating-sigs:
+  - sig-node
+reviewers:
+  - "@cpu-manager-maintainers"
+approvers:
+  - "@cpu-manager-maintainers"
+editor: Your Name
+creation-date: 2024-01-XX
+last-updated: 2024-01-XX
+status: provisional
+see-also:
+  - "keps/sig-node/10001-dra-topology-manager-integration"
+  - "keps/sig-node/10002-enhanced-topology-hints"
+  - "keps/sig-node/10003-multi-domain-topology"
+  - "keps/sig-node/10004-scheduler-integration"
+  - "keps/sig-node/10006-topology-aware-cpu-placement-scheduler-integration"
+
+# The target maturity stage in the current dev cycle for this KEP.
+stage: alpha
+
+# The most recent milestone for which work toward delivery of this KEP has been
+# done. This can be the current (upcoming) milestone, if it is being actively
+# worked on.
+latest-milestone: "v1.37"
+
+# The milestone at which this feature was, or is targeted to be, at each stage.
+milestone:
+  alpha: "v1.37"
+  beta: "v1.38"
+  stable: "v1.39"
+
+# The following PRR answers are required at alpha release
+# List the feature gate name and the components for which it must be enabled
+feature-gates:
+  - name: EnhancedCPUManager
+    components:
+      - kubelet
+disable-supported: true
+
+# The following PRR answers are required at beta release
+metrics:
+  - cpu_manager_core_allocation_requests_total
+  - cpu_manager_core_allocation_errors_total
+  - cpu_manager_core_topology_discovery_duration_seconds

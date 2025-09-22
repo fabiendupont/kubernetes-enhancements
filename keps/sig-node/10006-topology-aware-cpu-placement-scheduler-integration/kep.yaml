@@ -1,0 +1,54 @@
+title: Topology-Aware CPU Placement Scheduler Integration
+kep-number: 10006
+authors:
+  - "@your-github-username"
+owning-sig: sig-scheduling
+participating-sigs:
+  - sig-node
+  - sig-scheduling
+reviewers:
+  - "@scheduler-maintainers"
+  - "@cpu-manager-maintainers"
+approvers:
+  - "@scheduler-maintainers"
+  - "@cpu-manager-maintainers"
+editor: Your Name
+creation-date: 2024-01-XX
+last-updated: 2024-01-XX
+status: provisional
+see-also:
+  - "keps/sig-node/10005-enhanced-cpu-manager-core-allocation"
+  - "keps/sig-node/10001-dra-topology-manager-integration"
+  - "keps/sig-node/10002-enhanced-topology-hints"
+  - "keps/sig-node/10003-multi-domain-topology"
+  - "keps/sig-node/10004-scheduler-integration"
+
+# The target maturity stage in the current dev cycle for this KEP.
+stage: alpha
+
+# The most recent milestone for which work toward delivery of this KEP has been
+# done. This can be the current (upcoming) milestone, if it is being actively
+# worked on.
+latest-milestone: "v1.37"
+
+# The milestone at which this feature was, or is targeted to be, at each stage.
+milestone:
+  alpha: "v1.37"
+  beta: "v1.38"
+  stable: "v1.39"
+
+# The following PRR answers are required at alpha release
+# List the feature gate name and the components for which it must be enabled
+feature-gates:
+  - name: TopologyAwareCPUScheduling
+    components:
+      - kube-scheduler
+      - kubelet
+disable-supported: true
+
+# The following PRR answers are required at beta release
+metrics:
+  - scheduler_topology_aware_cpu_placement_requests_total
+  - scheduler_topology_aware_cpu_placement_errors_total
+  - scheduler_topology_aware_cpu_placement_duration_seconds
+  - scheduler_cpu_affinity_score_distribution

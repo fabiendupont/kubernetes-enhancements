@@ -1,0 +1,53 @@
+title: SCHED_DEADLINE Support for Sub-Core Guaranteed CPU Resources
+kep-number: 10007
+authors:
+  - "@fabiendupont"
+owning-sig: sig-node
+participating-sigs:
+  - sig-scheduling
+reviewers:
+  - TBD
+  - "@cpu-manager-maintainers"
+  - "@scheduler-maintainers"
+approvers:
+  - TBD
+  - "@cpu-manager-maintainers"
+  - "@scheduler-maintainers"
+creation-date: 2025-01-08
+last-updated: 2025-01-08
+status: provisional
+see-also:
+  - "/keps/sig-node/10005-enhanced-cpu-manager-core-allocation"
+  - "/keps/sig-node/10006-topology-aware-cpu-placement-scheduler-integration"
+  - "/keps/sig-node/3570-cpumanager"
+  - "/keps/sig-node/4540-strict-cpu-reservation"
+
+# The target maturity stage in the current dev cycle for this KEP.
+stage: alpha
+
+# The most recent milestone for which work toward delivery of this KEP has been
+# done. This can be the current (upcoming) milestone, if it is being actively
+# worked on.
+latest-milestone: "v1.38"
+
+# The milestone at which this feature was, or is targeted to be, at each stage.
+milestone:
+  alpha: "v1.38"
+  beta: "v1.39"
+  stable: "v1.41"
+
+# The following PRR answers are required at alpha release
+# List the feature gate name and the components for which it must be enabled
+feature-gates:
+  - name: SCHEDDeadlineCPUAllocation
+    components:
+      - kubelet
+      - kube-scheduler
+disable-supported: true
+
+# The following PRR answers are required at beta release
+metrics:
+  - cpu_manager_sched_deadline_allocation_requests_total
+  - cpu_manager_sched_deadline_allocation_errors_total
+  - cpu_manager_sched_deadline_runtime_compliance_ratio
+  - scheduler_sched_deadline_capacity_utilization

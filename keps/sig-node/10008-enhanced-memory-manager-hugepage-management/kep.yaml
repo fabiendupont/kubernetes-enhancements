@@ -1,0 +1,56 @@
+title: Enhanced Memory Manager with Advanced HugePage Discovery and Allocation
+kep-number: 10008
+authors:
+  - "@fabiendupont"
+owning-sig: sig-node
+participating-sigs:
+  - sig-scheduling
+reviewers:
+  - TBD
+  - "@memory-manager-maintainers"
+  - "@topology-manager-maintainers"
+approvers:
+  - TBD
+  - "@memory-manager-maintainers"
+  - "@topology-manager-maintainers"
+creation-date: 2025-01-08
+last-updated: 2025-01-08
+status: provisional
+see-also:
+  - "/keps/sig-node/10002-enhanced-topology-hints"
+  - "/keps/sig-node/10003-multi-domain-topology"
+  - "/keps/sig-node/10001-dra-topology-manager-integration"
+  - "/keps/sig-node/10004-scheduler-integration"
+  - "/keps/sig-node/1769-memory-manager"
+  - "/keps/sig-node/1539-hugepages"
+
+# The target maturity stage in the current dev cycle for this KEP.
+stage: alpha
+
+# The most recent milestone for which work toward delivery of this KEP has been
+# done. This can be the current (upcoming) milestone, if it is being actively
+# worked on.
+latest-milestone: "v1.39"
+
+# The milestone at which this feature was, or is targeted to be, at each stage.
+milestone:
+  alpha: "v1.39"
+  beta: "v1.40"
+  stable: "v1.42"
+
+# The following PRR answers are required at alpha release
+# List the feature gate name and the components for which it must be enabled
+feature-gates:
+  - name: EnhancedMemoryManagerHugePages
+    components:
+      - kubelet
+      - kube-scheduler
+disable-supported: true
+
+# The following PRR answers are required at beta release
+metrics:
+  - memory_manager_hugepage_discovery_duration_seconds
+  - memory_manager_hugepage_allocation_requests_total
+  - memory_manager_hugepage_allocation_errors_total
+  - memory_manager_hugepage_utilization_ratio
+  - memory_manager_hugepage_numa_placement_score

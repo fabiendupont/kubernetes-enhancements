@@ -1,0 +1,56 @@
+title: "Kubelet Native Feature Discovery"
+kep-number: 10101
+authors:
+  - "@fabien-dp"
+  - "@kubernetes/sig-node"
+owning-sig: sig-node
+participating-sigs:
+  - sig-scheduling
+  - sig-architecture
+status: provisional
+creation-date: 2025-09-23
+last-updated: 2025-09-23
+reviewers:
+  - "@kubernetes/sig-node"
+approvers:
+  - "@kubernetes/sig-node"
+see-also:
+  - "https://github.com/kubernetes-sigs/node-feature-discovery"
+  - "https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/3573-device-plugin"
+  - "https://github.com/kubernetes/enhancements/tree/master/keps/sig-node/4381-dra-structured-parameters"
+replaces:
+  - "N/A"
+superseded-by:
+  - "N/A"
+stage: alpha
+latest-milestone: "v1.35"
+milestone:
+  alpha: "v1.35"
+  beta: "v1.36"
+  stable: "v1.37"
+feature-gates:
+  - name: KubeletFeatureDiscovery
+    components:
+      - kubelet
+    stage: alpha
+  - name: KubeletFeatureDiscoveryAnnotations
+    components:
+      - kubelet
+    stage: alpha
+  - name: KubeletFeatureDiscoveryResources
+    components:
+      - kubelet
+    stage: alpha
+disable-supported: true
+metrics:
+  - name: kubelet_feature_discovery_duration_seconds
+    labels:
+      - plugin
+      - node
+    type: histogram
+  - name: kubelet_feature_discovery_errors_total
+    labels:
+      - plugin
+      - node
+      - error_type
+    type: counter
